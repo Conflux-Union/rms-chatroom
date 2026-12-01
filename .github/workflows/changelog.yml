@@ -28,7 +28,7 @@ jobs:
       previous_tag: ${{ steps.version.outputs.previous_tag }}
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
       - name: Extract version from tag
@@ -58,7 +58,7 @@ jobs:
   generate:
     name: Generate Changelog (AI)
     needs: resolve
-    uses: Conflux-Union/.github/.github/workflows/changelog.yml@v3
+    uses: Conflux-Union/.github/.github/workflows/changelog.yml@v4
     with:
       tag: ${{ inputs.tag-name }}
       previous-tag: ${{ needs.resolve.outputs.previous_tag }}
